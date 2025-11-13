@@ -2,10 +2,16 @@
 <hr>
 
 <div class="row">
-  <div class="col">
-    <stock-add (OnNewStock)="stockService.addStock($event)"></stock-add>
+  <div class="col-md-5">
+    <stock-add 
+      [editingStock]="editingStock()"
+      (OnNewStock)="onAddStock($event)">
+    </stock-add>
   </div>
-  <div class="col">
-    <stock-list [stockList]="stockService.stocklist()"></stock-list>
+  <div class="col-md-7">
+    <stock-list 
+      [stockList]="stockService.stocklist()"
+      (onEditStock)="onEditStock($event)">
+    </stock-list>
   </div>
 </div>

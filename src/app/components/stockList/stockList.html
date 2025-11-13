@@ -1,22 +1,37 @@
 <h1>{{ stockTitle() }}</h1>
 
-<ol>
+<div class="list-group">
   @for(stock of stockList(); track stock.id;){
-  @if(stock.cuantity > 2){
-  <li>
-    {{ stock.name }}
-    -
-    <strong 
-      [class.text-danger]="stock.cuantity < 10" 
-      [class.text-success]="stock.cuantity >= 10">
-      {{ stock.cuantity }}
-    </strong>
-  </li>
+    <div class="list-group-item d-flex justify-content-between align-items-center">
+      <div>
+        <strong>{{ stock.name }}</strong>
+        - 
+        <span 
+          [class.text-danger]="stock.cuantity < 10" 
+          [class.text-success]="stock.cuantity >= 10">
+          Cantidad: {{ stock.cuantity }}
+        </span>
+        @if(stock.cuantity < 2){
+          <span class="badge bg-warning ms-2">Stock Bajo</span>
+        }
+      </div>
+      <div>
+        <button 
+          class="btn btn-sm btn-primary me-2" 
+          (click)="onEdit(stock)">
+          Editar
+        </button>
+        <button 
+          class="btn btn-sm btn-danger" 
+          (click)="onDelete(stock.id)">
+          Eliminar
+        </button>
+      </div>
+    </div>
   }
-  @else {
-  <li>
-    <i>Stock menor a 2</i>
-  </li>
+  @empty {
+    <div class="list-group-item text-center text-muted">
+      No hay items en el stock
+    </div>
   }
-  }
-</ol>
+</div>

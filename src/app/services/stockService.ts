@@ -23,7 +23,21 @@ export class StockService {
 
   addStock(stockItem: Stock){
     this.stocklist.update((list) => [...list, stockItem]);
-  };
+  }
+
+  updateStock(updatedStock: Stock): void {
+    this.stocklist.update((list) =>
+      list.map((stock) => (stock.id === updatedStock.id ? updatedStock : stock))
+    );
+  }
+
+  deleteStock(id: number): void {
+    this.stocklist.update((list) => list.filter((stock) => stock.id !== id));
+  }
+
+  getStockById(id: number): Stock | undefined {
+    return this.stocklist().find((stock) => stock.id === id);
+  }
 }
 
 function loadFromlocalStorage() : Stock[]{

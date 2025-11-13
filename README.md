@@ -1,59 +1,189 @@
-# EnterpiseSystem
+# Enterprise System - Proyecto Final Angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.5.
+Sistema de gestión empresarial desarrollado con Angular que incluye gestión de usuarios y control de stock.
 
-## Development server
+## Características
 
-To start a local development server, run:
+✅ **CRUD Completo de Usuarios**
+- Crear, leer, actualizar y eliminar usuarios
+- Roles: ADMIN y USER
+- Formularios reactivos con validación
 
+✅ **CRUD Completo de Stock**
+- Crear, leer, actualizar y eliminar productos
+- Gestión de inventario con alertas de stock bajo
+- Formularios reactivos con validación
+
+✅ **Autenticación y Autorización**
+- Sistema de login
+- Guards para proteger rutas
+- Roles de usuario (Admin/User)
+
+✅ **Unit Testing**
+- Pruebas unitarias para servicios
+- Pruebas unitarias para componentes
+- Cobertura de funcionalidades principales
+
+## Tecnologías
+
+- Angular 20.3.0
+- TypeScript 5.9.2
+- RxJS 7.8.0
+- Bootstrap (estilos)
+- JSON Server (backend simulado)
+- Jasmine & Karma (testing)
+
+## Requisitos Previos
+
+- Node.js (versión 18 o superior)
+- npm o yarn
+
+## Instalación
+
+1. Clonar el repositorio:
 ```bash
-ng serve
+git clone https://github.com/fazozela/ModuloCodigo.git
+cd ModuloCodigo
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
+2. Instalar dependencias:
 ```bash
-ng generate component component-name
+npm install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Ejecución del Proyecto
+
+### 1. Iniciar JSON Server (Backend)
+
+En una terminal, ejecutar:
 
 ```bash
-ng generate --help
+npm run json-server
 ```
 
-## Building
+Esto iniciará el servidor en `http://localhost:3000` con los datos del archivo `public/data/users.json`.
 
-To build the project run:
+### 2. Iniciar la Aplicación Angular
+
+En otra terminal (mantener el JSON server corriendo), ejecutar:
 
 ```bash
-ng build
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+La aplicación estará disponible en `http://localhost:4200/`.
 
-## Running unit tests
+## Usuarios de Prueba
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+El sistema incluye usuarios predefinidos en `public/data/users.json`:
+
+**Admin:**
+- Usuario: `jane.smith`
+- Contraseña: `password123`
+
+**Usuario Regular:**
+- Usuario: `john.doe`
+- Contraseña: `password123`
+
+## Ejecutar Tests
+
+Para ejecutar las pruebas unitarias:
 
 ```bash
-ng test
+npm test
 ```
 
-## Running end-to-end tests
+Esto abrirá Karma y ejecutará todos los tests en el navegador Chrome.
 
-For end-to-end (e2e) testing, run:
+## Estructura del Proyecto
 
-```bash
-ng e2e
+```
+src/
+├── app/
+│   ├── components/          # Componentes reutilizables
+│   │   ├── login/          # Componente de login
+│   │   ├── stockAdd/       # Formulario de stock (crear/editar)
+│   │   └── stockList/      # Lista de productos
+│   ├── guards/             # Guards de autenticación
+│   ├── interfaces/         # Interfaces TypeScript
+│   ├── pages/              # Páginas principales
+│   │   ├── home/
+│   │   ├── stock/          # Página de gestión de stock
+│   │   ├── user/           # Módulo de usuarios
+│   │   └── reactive-forms/ # Ejemplos de formularios
+│   ├── services/           # Servicios
+│   │   ├── auth.service.ts
+│   │   ├── stockService.ts
+│   │   └── user.service.ts
+│   └── app.routes.ts       # Configuración de rutas
+└── public/
+    └── data/
+        └── users.json      # Base de datos simulada
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Funcionalidades Principales
 
-## Additional Resources
+### Gestión de Stock
+- **Crear productos:** Formulario reactivo con validaciones
+- **Listar productos:** Vista con indicadores de stock bajo/alto
+- **Editar productos:** Carga de datos en formulario para modificación
+- **Eliminar productos:** Confirmación antes de eliminar
+- **Persistencia:** Los datos se guardan en LocalStorage
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### Gestión de Usuarios (Solo Admin)
+- **Crear usuarios:** Formulario con validaciones de campos
+- **Listar usuarios:** Tabla con todos los usuarios
+- **Editar usuarios:** Modificación de datos existentes
+- **Eliminar usuarios:** Eliminación con confirmación
+- **Persistencia:** Los datos se guardan en JSON Server
+
+## Validaciones de Formularios
+
+### Formulario de Stock
+- **Nombre:** Requerido, mínimo 3 caracteres
+- **Cantidad:** Requerido, valor mínimo 0
+
+### Formulario de Usuarios
+- **Nombre completo:** Requerido, mínimo 3 caracteres
+- **Usuario:** Requerido, mínimo 3 caracteres
+- **Contraseña:** Requerido, mínimo 6 caracteres
+- **Rol:** Requerido (USER o ADMIN)
+
+## Testing
+
+El proyecto incluye pruebas unitarias para:
+
+- **Servicios:**
+  - `StockService` - Gestión de operaciones CRUD de stock
+  - `UserService` - Gestión de peticiones HTTP de usuarios
+
+- **Componentes:**
+  - `StockAdd` - Formulario de stock
+  - `StockList` - Lista de productos
+  - `Stock` - Página principal de stock
+  - `UserCreate` - Creación de usuarios
+  - `UserList` - Lista de usuarios
+
+## Scripts Disponibles
+
+- `npm start` - Inicia el servidor de desarrollo
+- `npm run build` - Compila el proyecto para producción
+- `npm test` - Ejecuta las pruebas unitarias
+- `npm run json-server` - Inicia el servidor JSON
+
+## Criterios de Evaluación Cumplidos
+
+✅ **Complejidad del proyecto:** Sistema completo con dos módulos CRUD (Usuarios y Stock)
+✅ **Funcionalidad del CRUD:** CRUD completo implementado en ambos módulos
+✅ **Formularios reactivos:** Todos los formularios utilizan ReactiveFormsModule con validaciones
+✅ **Unit testing:** Pruebas unitarias para servicios y componentes principales
+
+## Autor
+
+**Diplomado en Desarrollo de Aplicaciones**
+
+Proyecto desarrollado como práctica final del módulo de Angular.
+
+## Licencia
+
+Este proyecto es de uso educativo.
